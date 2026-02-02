@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PathAI – AI Career Predictor</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            width: 420px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 { margin-bottom: 5px; color: #333; }
+
+        .creator {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        p.description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover { opacity: 0.9; }
+
+        .info {
+            font-size: 12px;
+            color: #888;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>🚀 PathAI – AI Career Predictor</h1>
+        <div class="creator">Created by <b>G R Jaswanth</b></div>
+        <p class="description">AI-powered career guidance based on your skills and resume</p>
+
+        <form action="/predict" method="POST">
+            <input type="text" name="username" placeholder="👤 Enter Your Name" required>
+            <input type="text" name="skills" placeholder="💡 Your Skills (e.g., Python, SQL, HTML)" required>
+            <input type="text" name="interest" placeholder="🎯 Field You Want to Work In (e.g., AI, Data, Cloud)" required>
+
+            <textarea name="resume_text" placeholder="📄 Paste your resume content here...
+Example:
+Python, Machine Learning, Data Analysis,
+Built a sales prediction model using ML..."></textarea>
+
+            <div class="info">
+                ⚠️ Please paste resume text instead of uploading files.
+            </div>
+
+            <button type="submit">🔮 Predict My Career</button>
+        </form>
+    </div>
+</body>
+</html>

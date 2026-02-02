@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Report</title>
+    <style>
+        body { font-family: Arial; background: linear-gradient(to right, #ff9966, #ff5e62); padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        h2, h3 { color: #333; }
+        ul { padding-left: 20px; }
+        a { color: blue; font-size: 14px; }
+        .bar { background: #eee; border-radius: 20px; height: 20px; margin-bottom: 10px; }
+        .fill { height: 100%; border-radius: 20px; color: white; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>👋 Hello {{ username }}!</h2>
+    <h3>🎯 Top Career Matches</h3>
+    {% for career, score in careers %}
+        <p><b>{{ career }}</b> — {{ score }}%</p>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h3>📊 Career Readiness</h3>
+    <div class="bar">
+        <div class="fill" style="width: {{ readiness }}%; background: #4facfe;">{{ readiness }}%</div>
+    </div>
+
+    <h3>📄 Resume Strength</h3>
+    <div class="bar">
+        <div class="fill" style="width: {{ resume_strength }}%; background: #43e97b;">{{ resume_strength }}%</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>🧠 Skills Found in Resume</h3>
+    <ul>
+        {% for skill in resume_skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h3>📉 Skill Gaps</h3>
+    <ul>
+        {% for gap in gaps %}
+            <li>{{ gap }}
+                {% if gap in learning_links %}
+                    <a href="{{ learning_links[gap] }}" target="_blank">🔗 Learn</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h3>🗺 Career Roadmap</h3>
+    <ul>
+        {% for step in roadmap %}
+            <li>{{ step }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h3>🛠 Projects</h3>
+    <ul>
+        {% for project in projects %}
+            <li>{{ project }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h3>💡 Career Advice</h3>
+    <p>{{ advice }}</p>
+</div>
+
+<div class="card">
+    <a href="/download_report">
+        <button style="padding:10px 20px;background:#4facfe;color:white;border:none;border-radius:8px;">
+            📥 Download Report
+        </button>
+    </a>
+</div>
+
+</body>
+</html>
